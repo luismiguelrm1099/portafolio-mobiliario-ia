@@ -30,6 +30,7 @@ portafolio-mobiliario-ia/
     │   ├── SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg
     │   ├── SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg
     │   └── SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg
-    └── 04_SOCIAL_ADS/                          # Vertical 9:16 para Reels / Ads
-        └── SOFA_NUBE_05_REEL_HERO_9x16.jpg
+    └── 04_SOCIAL_ADS/                          # Vertical 9:16 y clip IA para Reels / Ads
+        ├── SOFA_NUBE_05_REEL_HERO_9x16.jpg
+        └── SOFA_NUBE_06_REEL_9x16.mp4
 ```
