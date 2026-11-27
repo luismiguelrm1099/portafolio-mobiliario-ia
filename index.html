@@ -882,34 +882,26 @@
       max-width: 58ch;
     }
 
-    .asset-actions {
+    .asset-specs {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-top: 4px;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding-top: 10px;
+      margin-top: 2px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
     }
 
-    .text-action {
-      background: transparent;
-      border: none;
-      padding: 4px 0;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--signal);
+    .asset-specs span {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: color 160ms var(--ease-out), transform 140ms var(--ease-out);
     }
 
-    .text-action:active {
-      transform: scale(0.97);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .text-action:hover {
-        color: var(--signal-bright);
-      }
+    .asset-specs strong {
+      color: var(--ink-secondary);
+      font-weight: 500;
     }
 
     /* ==========================================================================
@@ -1092,32 +1084,92 @@
       color: var(--ink-secondary);
     }
 
-    .prompt-panel {
+    .direction-panel {
       background-color: var(--surface);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-card);
       padding: 20px;
     }
 
-    .prompt-head {
+    .direction-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .prompt-head span {
+    .direction-head span {
       font-size: 0.875rem;
       font-weight: 500;
       color: var(--ink);
     }
 
-    .prompt-body {
+    .direction-tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    .direction-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px 20px;
+      list-style: none;
+    }
+
+    @media (min-width: 640px) {
+      .direction-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .direction-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .direction-label {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .direction-val {
       font-size: 0.8125rem;
-      line-height: 1.6;
+      line-height: 1.5;
       color: var(--ink-secondary);
+    }
+
+    .phone-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .phone-spec {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .methodology-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-control);
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .methodology-note strong {
+      color: var(--ink);
+      font-weight: 500;
     }
 
     /* ==========================================================================
@@ -1410,7 +1462,7 @@
             </div>
             <div>
               <span class="meta-label">Flujo de producción</span>
-              <span class="meta-value">RAW + Nano Banana</span>
+              <span class="meta-value">RAW + IA generativa + QA</span>
             </div>
             <div>
               <span class="meta-label">Alcance entregado</span>
@@ -1531,11 +1583,10 @@
               <span class="asset-exif mono">35mm · 4:3 · Día</span>
             </div>
             <p class="asset-desc">Arquitectura contemporánea en Guadalajara con muros de cal arena, piso travertino mate, tapete de lana y luz diagonal a través de cortinas de lino.</p>
-            <div class="asset-actions">
-              <button type="button" class="text-action" data-copy="dia">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                <span>Copiar prompt</span>
-              </button>
+            <div class="asset-specs mono">
+              <span>Canal: <strong>Lookbook / Web</strong></span>
+              <span>Iluminación: <strong>Natural lateral cálida</strong></span>
+              <span>QA: <strong>Proporción y tono avena intactos</strong></span>
             </div>
           </figure>
 
@@ -1548,11 +1599,10 @@
               <span class="asset-exif mono">50mm · 4:3 · Catálogo</span>
             </div>
             <p class="asset-desc">Aislamiento sobre ciclorama alabastro y piso caliza con sombra suave de contacto para ficha de producto sin ruido visual.</p>
-            <div class="asset-actions">
-              <button type="button" class="text-action" data-copy="studio">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                <span>Copiar prompt</span>
-              </button>
+            <div class="asset-specs mono">
+              <span>Canal: <strong>Tienda / PDP</strong></span>
+              <span>Iluminación: <strong>Softbox cenital</strong></span>
+              <span>QA: <strong>Anclaje y sombra de piso real</strong></span>
             </div>
           </figure>
 
@@ -1565,11 +1615,10 @@
               <span class="asset-exif mono">85mm f/2.8 · 4:3 · Detalle</span>
             </div>
             <p class="asset-desc">Luz rasante sobre la unión del cojín de asiento y el brazo recto para comunicar tacto, densidad de tela y confección.</p>
-            <div class="asset-actions">
-              <button type="button" class="text-action" data-copy="macro">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                <span>Copiar prompt</span>
-              </button>
+            <div class="asset-specs mono">
+              <span>Canal: <strong>Carrusel / Detalle</strong></span>
+              <span>Iluminación: <strong>Rasante direccional</strong></span>
+              <span>QA: <strong>Grano textil y costura fiel</strong></span>
             </div>
           </figure>
 
@@ -1582,11 +1631,10 @@
               <span class="asset-exif mono">40mm · 4:3 · 2700K</span>
             </div>
             <p class="asset-desc">Lambrín acanalado en nogal americano, caliza oscura y lámpara de alabastro cálida que modela el volumen del tapizado claro.</p>
-            <div class="asset-actions">
-              <button type="button" class="text-action" data-copy="noche">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                <span>Copiar prompt</span>
-              </button>
+            <div class="asset-specs mono">
+              <span>Canal: <strong>Alto ticket / Interiorismo</strong></span>
+              <span>Iluminación: <strong>Puntual 2700K</strong></span>
+              <span>QA: <strong>Volumen sin deriva de color</strong></span>
             </div>
           </figure>
         </div>
@@ -1599,7 +1647,7 @@
         <div class="section-header">
           <h2>Guion de Reel vertical y dirección de video IA</h2>
           <p>
-            Composición vertical con tercio superior despejado para titulares de campaña, acompañada de una estructura de quince segundos y prompt de animación listo para Google Flow (Veo), Kling o Runway.
+            Composición vertical con tercio superior despejado para titulares de campaña, acompañada de una estructura de quince segundos y criterios de dirección de movimiento para video generativo sin deformar el mobiliario.
           </p>
         </div>
 
@@ -1617,9 +1665,9 @@
               </div>
             </div>
 
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <div class="phone-meta">
               <button type="button" class="pd-btn pd-btn-ghost" id="toggleSafeZones">Mostrar zonas seguras</button>
-              <button type="button" class="pd-btn pd-btn-ghost" data-copy="reel">Copiar prompt 9:16</button>
+              <span class="phone-spec mono">9:16 · 1080×1920 · 24fps</span>
             </div>
           </div>
 
@@ -1652,12 +1700,29 @@
               </button>
             </div>
 
-            <div class="prompt-panel">
-              <div class="prompt-head">
-                <span>Prompt Image-to-Video (Google Flow / Veo / Kling)</span>
-                <button type="button" class="pd-btn pd-btn-ghost" id="copyVideoPrompt">Copiar prompt de video</button>
+            <div class="direction-panel">
+              <div class="direction-head">
+                <span>Dirección de movimiento y control de producto (Video IA)</span>
+                <span class="direction-tag mono">Image-to-Video · 24fps</span>
               </div>
-              <p class="prompt-body mono" id="videoPromptText">Slow, ultra-smooth cinematic dolly-in camera movement toward the two-seater oatmeal cloud sofa and matching ottoman. Keep the sofa completely static, rigid, and 100% faithful in shape and fabric. Gentle warm late-afternoon sunlight filters through off-camera sheer linen curtains on the left, causing soft dappled botanical light and shadow patterns to drift slowly across the pale limewash plaster wall behind the sofa. Subtle natural air movement, serene architectural atmosphere, 24fps filmic motion, no morphing, no distortion, no camera shake.</p>
+              <ul class="direction-grid">
+                <li class="direction-item">
+                  <span class="direction-label mono">Movimiento de cámara</span>
+                  <span class="direction-val">Dolly-in lento y estabilizado hacia el sofá, sin paneos bruscos ni sacudidas.</span>
+                </li>
+                <li class="direction-item">
+                  <span class="direction-label mono">Rigidez del producto</span>
+                  <span class="direction-val">Geometría, cojinería y tapizado bloqueados para evitar deformaciones o morphing.</span>
+                </li>
+                <li class="direction-item">
+                  <span class="direction-label mono">Atmósfera en escena</span>
+                  <span class="direction-val">Desplazamiento orgánico de luz de tarde y sombras botánicas sobre el muro de cal.</span>
+                </li>
+                <li class="direction-item">
+                  <span class="direction-label mono">Adecuación de canal</span>
+                  <span class="direction-val">Tercio superior limpio para titulares y zonas seguras validadas para Reels y Meta Ads.</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1670,41 +1735,41 @@
         <div class="section-header">
           <h2>Biblioteca de activos (DAM) y pauta pagada</h2>
           <p>
-            El proyecto se entrega organizado bajo nomenclatura única para separar originales, renders por canal y documentación reproducible de prompts y copys comerciales.
+            Cada campaña se entrega organizada bajo nomenclatura única para separar originales, renders finales por canal, editables y materiales de pauta listos para operación interna.
           </p>
         </div>
 
         <div class="dam-grid">
-          <pre class="dam-tree mono">portafolio-luis-miguel-mobiliario/
-├── index.html                        <span class="c-muted"># Portafolio interactivo</span>
-├── README.md                         <span class="c-muted"># Guía de operación</span>
-└── assets/
-    ├── <span class="c-accent">01_RAW/</span>                       <span class="c-muted"># Original sin modificar</span>
-    │   └── SOFA_NUBE_00_RAW_CASERA.png
-    ├── <span class="c-accent">02_ECOMMERCE/</span>                 <span class="c-muted"># Packshots de catálogo</span>
-    │   └── SOFA_NUBE_01_STUDIO_4x3.jpg
-    ├── <span class="c-accent">03_AMBIENTACIONES/</span>            <span class="c-muted"># Día, noche y macro</span>
-    │   ├── SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg
-    │   ├── SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg
-    │   └── SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg
-    ├── <span class="c-accent">04_SOCIAL_ADS/</span>                <span class="c-muted"># Verticales 9:16</span>
-    │   └── SOFA_NUBE_05_REEL_HERO_9x16.jpg
-    └── <span class="c-accent">05_PROMPTS_Y_GUIONES/</span>         <span class="c-muted"># Reproducibilidad</span>
-        ├── 01_PROMPTS_NANO_BANANA.md
-        ├── 02_STORYBOARD_REEL_15S.md
-        └── 03_PAUTA_Y_COPY_ECOMMERCE.md</pre>
+          <pre class="dam-tree mono">CAMPANA_SOFA_NUBE_2026/
+├── <span class="c-accent">01_RAW/</span>                           <span class="c-muted"># Original sin modificar</span>
+│   └── SOFA_NUBE_00_RAW_CASERA.png
+├── <span class="c-accent">02_ECOMMERCE/</span>                     <span class="c-muted"># Packshots de catálogo</span>
+│   └── SOFA_NUBE_01_STUDIO_4x3.jpg
+├── <span class="c-accent">03_AMBIENTACIONES/</span>                <span class="c-muted"># Día, noche y macro</span>
+│   ├── SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg
+│   ├── SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg
+│   └── SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg
+├── <span class="c-accent">04_SOCIAL_ADS/</span>                    <span class="c-muted"># Verticales 9:16 y Reels</span>
+│   ├── SOFA_NUBE_05_REEL_HERO_9x16.jpg
+│   └── SOFA_NUBE_06_REEL_15S_9x16.mp4
+└── <span class="c-accent">05_EDITABLES_Y_CAMPANA/</span>           <span class="c-muted"># Entrega interna a marca</span>
+    ├── GUION_REEL_15S.pdf
+    ├── COPY_ECOMMERCE_Y_PAUTA.pdf
+    └── GUIA_CONSISTENCIA_VISUAL.pdf</pre>
 
           <div class="commercial-block">
-            <h3>Copy base para e-commerce y Meta Ads</h3>
+            <h3>Enfoque comercial para e-commerce y Meta Ads</h3>
             <p>
               Hay muebles que ocupan una habitación y otros que cambian cómo se siente habitarla. El Sofá Modular Nube equilibra líneas arquitectónicas limpias con cojinería profunda y otomana independiente en tapizado chenille mate tono avena.
             </p>
             <ul class="commercial-list">
               <li><strong>Carrusel de consideración:</strong> Residencia día, macro de textura, atmósfera nocturna y packshot final con llamado a showroom o WhatsApp.</li>
               <li><strong>Segmentación ZMG:</strong> Guadalajara y Zapopan (Providencia, Andares, Puerta de Hierro, Chapalita) con afinidad en interiorismo y arquitectura.</li>
-              <li><strong>Nomenclatura estándar:</strong> <span class="mono">[CATEGORIA]_[MODELO]_[N]_[ESCENA]_[RATIO].png</span></li>
+              <li><strong>Nomenclatura estándar:</strong> <span class="mono">[CATEGORIA]_[MODELO]_[N]_[ESCENA]_[RATIO].jpg</span></li>
             </ul>
-            <button type="button" class="pd-btn pd-btn-primary" id="copyAdCopy">Copiar copy de anuncio</button>
+            <p class="methodology-note">
+              <strong>Metodología interna:</strong> Flujos de generación, parámetros de consistencia y bibliotecas editables se documentan y entregan directamente para la operación de la marca o durante prueba práctica.
+            </p>
           </div>
         </div>
       </div>
@@ -1761,70 +1826,29 @@
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <span class="toast-dot" aria-hidden="true"></span>
-    <span id="toastText">Copiado</span>
-  </div>
-
   <script>
     const SCENES = {
       studio: {
         badge: 'Estudio e-commerce',
         file: 'SOFA_NUBE_01_STUDIO_4x3.jpg',
-        src: 'assets/02_ECOMMERCE/SOFA_NUBE_01_STUDIO_4x3.jpg',
-        prompt: `Commercial luxury furniture e-commerce studio packshot of the EXACT two-seater cloud sofa and matching right-side oversized ottoman from the reference image. Preserve 100% of the sofa's exact proportions, boxy straight track armrests, two plush rectangular back cushions, two deep overstuffed seat cushions with natural relaxed fabric creases and soft seam edges, the matching detached rectangular ottoman positioned in front of the right seat, and the exact warm light oatmeal-greige brushed chenille matte upholstery fabric with hidden dark recessed feet. Place the exact furniture set on a seamless warm pale limestone studio floor against a clean, soft matte alabaster-white cyclorama background. Studio lighting: large overhead softbox with gentle directional side fill from the left creating soft, realistic contact shadows underneath the base and subtle highlights revealing the velvety matte fabric texture. Shot on medium format Hasselblad camera, 50mm lens, eye-level three-quarter angle matching the reference furniture orientation, ultra-sharp commercial catalog photography, zero props, zero text, photorealistic.`
+        src: 'assets/02_ECOMMERCE/SOFA_NUBE_01_STUDIO_4x3.jpg'
       },
       dia: {
         badge: 'Residencia día',
         file: 'SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg',
-        src: 'assets/03_AMBIENTACIONES/SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg',
-        prompt: `Architectural Digest style interior photography showcasing the EXACT two-seater cloud sofa and matching right-side oversized ottoman from the reference image. Strictly preserve 100% of the furniture's original geometry, straight track armrests, two plump back cushions, two ultra-plush down-filled seat cushions with natural soft creases, matching oversized right-side ottoman, and exact warm light oatmeal-greige brushed chenille fabric finish — do not alter the sofa design, leg height, or cushion count. Set inside a serene, sun-drenched contemporary Mexican luxury residence (Guadalajara architectural style): textured warm sand limewash plaster walls, honed pale travertine stone flooring, a textured hand-loomed natural wool area rug beneath the sofa, a low sculptural travertine and smoked-oak side table on the left holding a handmade stoneware vase with an organic dried branch, and tall recessed floor-to-ceiling sheer linen curtains on the left edge filtering warm late-afternoon golden sunlight that casts diagonal architectural light patterns across the wall and floor. Shot on medium format camera, 35mm architectural lens, natural filmic color grading, crisp material fidelity, realistic shadows, photorealistic, no people, no text.`
+        src: 'assets/03_AMBIENTACIONES/SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg'
       },
       noche: {
         badge: 'Hospitality noche',
         file: 'SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg',
-        src: 'assets/03_AMBIENTACIONES/SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg',
-        prompt: `Luxury evening architectural interior photography featuring the EXACT two-seater cloud sofa and matching right-side oversized ottoman from the reference image. Strictly preserve 100% of the sofa's exact proportions, straight track armrests, two plush back cushions, two deep cloud-like seat cushions with natural creases, right-side ottoman, and warm light oatmeal-greige matte chenille upholstery. Place the furniture inside an intimate contemporary penthouse living room at dusk: dark fluted American walnut wood wall paneling behind the sofa, honed charcoal limestone flooring with a large natural bouclé wool rug, a minimalist alabaster and brushed-bronze floor lamp to the left casting a warm 2700K golden pool of light across the plush upholstery texture, and a low smoked-glass and travertine coffee table edge in the foreground with a ceramic art book. Subtle floor-to-ceiling window glow in the far background with soft evening bokeh. Shot on medium format camera, 40mm lens, refined cinematic contrast, authentic shadow falloff under the ottoman and sofa base, photorealistic, no text, no people.`
+        src: 'assets/03_AMBIENTACIONES/SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg'
       },
       macro: {
         badge: 'Macro acabados',
         file: 'SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg',
-        src: 'assets/03_AMBIENTACIONES/SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg',
-        prompt: `Editorial macro detail photograph of the EXACT sofa upholstery from the reference image, focusing tightly on the corner junction where the overstuffed cloud seat cushion meets the straight upholstered track armrest and the relaxed stitched seam edge. Preserve the exact warm light oatmeal-greige brushed chenille / soft matte velvety linen texture, organic pillowy down-fill folds, and fine tone-on-tone tailoring seam. Directional raking late-afternoon sunlight grazes across the fabric surface from the left, revealing microscopic woven fibers, tactile softness, and subtle warm shadow depth in the natural fabric creases. Shallow depth of field softly blurring the warm limewash wall in the distant background. Shot on 85mm macro lens, f/2.8, luxury interior catalog photography, ultra-realistic textile fidelity, no text, no watermark.`
-      },
-      reel: {
-        badge: 'Reel 9:16',
-        file: 'SOFA_NUBE_05_REEL_HERO_9x16.jpg',
-        src: 'assets/04_SOCIAL_ADS/SOFA_NUBE_05_REEL_HERO_9x16.jpg',
-        prompt: `Vertical 9:16 architectural interior photography designed for a luxury furniture campaign and Instagram Reel cover, featuring the EXACT two-seater cloud sofa and matching right-side oversized ottoman from the reference image anchored in the lower two-thirds of the frame. Strictly preserve 100% of the sofa silhouette, track armrests, two back cushions, two deep plush seat cushions with natural relaxed folds, matching right-side ottoman, and warm light oatmeal-greige brushed chenille fabric. Leave generous, clean, calm architectural negative space in the upper third of the frame: a tall warm pale limewash plaster wall bathed in soft diagonal afternoon sunbeams and delicate dappled botanical foliage shadows (ideal safe area for editorial typography). Beneath the sofa sits a finely woven oatmeal wool rug over honed travertine floor, with a minimal smoked-oak side table on the far left. Shot on 35mm architectural lens, serene natural color palette, ultra-clean composition, photorealistic, no text, no logos.`
+        src: 'assets/03_AMBIENTACIONES/SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg'
       }
     };
-
-    // Toast feedback (interruptible)
-    const toast = document.getElementById('toast');
-    const toastText = document.getElementById('toastText');
-    let toastTimer;
-    function showToast(msg) {
-      toastText.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-
-    async function copyToClipboard(text, label) {
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast(label);
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(label);
-      }
-    }
 
     // Pointer-captured clip-path comparator
     const stage = document.getElementById('comparatorStage');
@@ -1903,23 +1927,6 @@
           setTimeout(() => afterImg.classList.remove('is-switching'), 160);
         }, 90);
       });
-    });
-
-    // Copy prompts
-    document.querySelectorAll('[data-copy]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.copy;
-        copyToClipboard(SCENES[key].prompt, `Prompt "${SCENES[key].badge}" copiado`);
-      });
-    });
-
-    document.getElementById('copyVideoPrompt').addEventListener('click', () => {
-      copyToClipboard(document.getElementById('videoPromptText').textContent.trim(), 'Prompt de video copiado');
-    });
-
-    document.getElementById('copyAdCopy').addEventListener('click', () => {
-      const adCopy = `Hay muebles que ocupan una habitación y otros que cambian cómo se siente habitarla.\nEl Sofá Modular Nube equilibra líneas arquitectónicas limpias con cojinería profunda y otomana independiente en tapizado chenille mate tono avena.\nAgenda tu visita a showroom o solicita catálogo de acabados por WhatsApp.`;
-      copyToClipboard(adCopy, 'Copy de anuncio copiado');
     });
 
     // Reel storyboard interactive beat switcher

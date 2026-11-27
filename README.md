@@ -18,7 +18,7 @@ Caso de estudio completo que demuestra cómo transformar una fotografía casera 
 ## Estructura de biblioteca de activos (DAM)
 
 ```text
-portafolio-luis-miguel-mobiliario/
+portafolio-mobiliario-ia/
 ├── index.html                                  # Portafolio web interactivo
 ├── README.md                                   # Documentación del proyecto
 └── assets/
@@ -30,10 +30,6 @@ portafolio-luis-miguel-mobiliario/
     │   ├── SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg
     │   ├── SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg
     │   └── SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg
-    ├── 04_SOCIAL_ADS/                          # Vertical 9:16 para Reels / Ads
-    │   └── SOFA_NUBE_05_REEL_HERO_9x16.jpg
-    └── 05_PROMPTS_Y_GUIONES/                   # Documentación reproducible
-        ├── 01_PROMPTS_NANO_BANANA.md
-        ├── 02_STORYBOARD_REEL_15S.md
-        └── 03_PAUTA_Y_COPY_ECOMMERCE.md
+    └── 04_SOCIAL_ADS/                          # Vertical 9:16 para Reels / Ads
+        └── SOFA_NUBE_05_REEL_HERO_9x16.jpg
 ```
