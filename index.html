@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luis Miguel Reyes Méndez — Contenido Digital e IA para Mobiliario</title>
+  <meta name="description" content="Portafolio de contenido digital e inteligencia artificial aplicada a mobiliario premium por Luis Miguel Reyes Méndez en Guadalajara, Jalisco." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Paleta Progress Digital + Craft Floor (Impeccable / Kowalski / Unslop)
+       ========================================================================== */
+    :root {
+      --bg: #0B0D10;
+      --bg-room: #101318;
+      --surface: #151920;
+      --surface-hover: #1B2029;
+      --hairline: rgba(240, 243, 247, 0.09);
+      --hairline-strong: rgba(240, 243, 247, 0.22);
+
+      --ink: #F3F5F8;
+      --ink-secondary: #99A3B2;
+      --ink-muted: #758091;
+
+      --signal: #F4C430;
+      --signal-bright: #FFD44F;
+      --signal-ink: #090B0E;
+      --signal-soft: rgba(244, 196, 48, 0.1);
+      --signal-border: rgba(244, 196, 48, 0.3);
+      --signal-border-strong: rgba(244, 196, 48, 0.68);
+
+      --accent: #18C8F0;
+      --accent-mint: #3BF4C4;
+      --accent-soft: rgba(24, 200, 240, 0.14);
+
+      --ok: #34D399;
+      --danger: #F05252;
+
+      --font-display: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+      --radius-pill: 999px;
+      --radius-panel: 16px;
+      --radius-card: 12px;
+      --radius-control: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::selection {
+      background: var(--signal);
+      color: var(--signal-ink);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      color-scheme: dark;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      caret-color: var(--signal);
+      overflow-x: hidden;
+    }
+
+    /* Themed scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface-hover);
+      border-radius: 4px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1248px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    /* Utility mono tabular */
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons (Progress Digital Capsule + Kowalski press physics) */
+    .pd-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1;
+      padding: 12px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition:
+        background-color 180ms var(--ease-out),
+        border-color 180ms var(--ease-out),
+        color 180ms var(--ease-out),
+        transform 140ms var(--ease-out);
+    }
+
+    .pd-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pd-btn-primary {
+      background-color: var(--signal);
+      color: var(--signal-ink);
+    }
+
+    .pd-btn-secondary {
+      background-color: transparent;
+      border-color: var(--hairline-strong);
+      color: var(--ink);
+    }
+
+    .pd-btn-ghost {
+      background-color: var(--surface);
+      border-color: var(--hairline);
+      color: var(--ink-secondary);
+      padding: 8px 14px;
+      font-size: 0.8125rem;
+    }
+
+    .pd-btn-ghost.active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pd-btn-primary:hover {
+        background-color: var(--signal-bright);
+      }
+      .pd-btn-secondary:hover {
+        background-color: var(--surface-hover);
+        border-color: var(--ink-secondary);
+      }
+      .pd-btn-ghost:hover {
+        background-color: var(--surface-hover);
+        color: var(--ink);
+      }
+    }
+
+    /* ==========================================================================
+       Header / Navigation
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(11, 13, 16, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .brand {
+        font-size: 0.9375rem;
+      }
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--signal);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      padding: 4px 0;
+      transition: color 160ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .header-actions {
+        gap: 8px;
+      }
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition:
+        background-color 160ms var(--ease-out),
+        border-color 160ms var(--ease-out),
+        color 160ms var(--ease-out),
+        transform 140ms var(--ease-out);
+    }
+
+    @media (min-width: 640px) {
+      .social-pill {
+        width: auto;
+        height: 36px;
+        padding: 0 12px;
+      }
+    }
+
+    .social-pill:active {
+      transform: scale(0.97);
+    }
+
+    .social-pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--signal);
+    }
+
+    .social-pill span {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .social-pill span {
+        display: inline;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .social-pill:hover {
+        background-color: var(--surface-hover);
+        border-color: var(--signal-border-strong);
+        color: var(--ink);
+      }
+    }
+
+    /* ==========================================================================
+       Hero + Interactive Before/After Comparator
+       ========================================================================== */
+    .hero {
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 64px 0 80px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+        gap: 56px;
+      }
+    }
+
+    .hero-copy h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .text-signal {
+      color: var(--signal);
+    }
+
+    .signal-rotator {
+      display: inline-grid;
+      vertical-align: bottom;
+      color: var(--signal);
+    }
+
+    .rotator-phrase {
+      grid-area: 1 / 1;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(22%);
+      filter: blur(2px);
+      pointer-events: none;
+      white-space: nowrap;
+      transition:
+        opacity 240ms var(--ease-out),
+        transform 240ms var(--ease-out),
+        filter 220ms var(--ease-out),
+        visibility 0ms linear 240ms;
+      will-change: transform, opacity;
+    }
+
+    .rotator-phrase.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      filter: blur(0);
+      pointer-events: auto;
+      transition:
+        opacity 260ms var(--ease-out),
+        transform 260ms var(--ease-out),
+        filter 220ms var(--ease-out),
+        visibility 0ms linear 0ms;
+    }
+
+    .rotator-phrase.is-exiting {
+      opacity: 0;
+      visibility: visible;
+      transform: translateY(-22%);
+      filter: blur(2px);
+      transition:
+        opacity 180ms var(--ease-out),
+        transform 180ms var(--ease-out),
+        filter 180ms var(--ease-out),
+        visibility 0ms linear 180ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rotator-phrase {
+        transform: none;
+        filter: none;
+      }
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 48ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      max-width: 480px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Comparator Widget */
+    .comparator-panel {
+      background-color: var(--bg-room);
+      border: 1px solid var(--signal-border);
+      border-radius: var(--radius-panel);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comparator-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .comp-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .comp-tab {
+      appearance: none;
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition:
+        background-color 160ms var(--ease-out),
+        border-color 160ms var(--ease-out),
+        color 160ms var(--ease-out),
+        transform 140ms var(--ease-out);
+    }
+
+    .comp-tab:active {
+      transform: scale(0.97);
+    }
+
+    .comp-tab.active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .comp-tab:not(.active):hover {
+        background-color: var(--surface-hover);
+        color: var(--ink);
+      }
+    }
+
+    .comp-readout {
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    .comparator-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    /* Signature corner reticles in Progress Digital cyan */
+    .reticle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      z-index: 7;
+      opacity: 0.9;
+    }
+    .reticle-tl { top: 10px; left: 10px; border-top: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+    .reticle-tr { top: 10px; right: 10px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+    .reticle-bl { bottom: 10px; left: 10px; border-bottom: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+    .reticle-br { bottom: 10px; right: 10px; border-bottom: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+
+    .comp-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .comp-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), filter 220ms var(--ease-out);
+    }
+
+    .comp-layer img.is-switching {
+      opacity: 0.72;
+      filter: blur(2px);
+    }
+
+    .comp-after-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+      will-change: clip-path;
+    }
+
+    .comp-badge {
+      position: absolute;
+      bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background-color: rgba(11, 13, 16, 0.86);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .comp-badge.left { left: 12px; }
+    .comp-badge.right { right: 12px; border-color: var(--signal-border); color: var(--signal); }
+
+    .comp-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background-color: var(--signal);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .comp-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--signal);
+      border: 1px solid var(--signal-bright);
+      color: var(--signal-ink);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 9;
+      pointer-events: none;
+      transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .comparator-stage.is-dragging .comp-handle {
+      transform: translate(-50%, -50%) scale(0.94);
+      background-color: var(--signal-bright);
+    }
+
+    .comp-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       Section Rhythm
+       ========================================================================== */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding: 96px 0;
+      }
+    }
+
+    .section-room {
+      background-color: var(--bg-room);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+      align-items: end;
+    }
+
+    @media (min-width: 900px) {
+      .section-header {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 48px;
+        margin-bottom: 56px;
+      }
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .section-header p {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    /* ==========================================================================
+       Fidelity Control Section
+       ========================================================================== */
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .anatomy-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 48px;
+      }
+    }
+
+    .raw-card {
+      background-color: var(--surface);
+      border: 1px solid var(--signal-border);
+      border-radius: var(--radius-panel);
+      padding: 16px;
+    }
+
+    .raw-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-card);
+    }
+
+    .raw-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .raw-caption-accent {
+      color: var(--signal);
+    }
+
+    .spec-table {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .spec-key {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .spec-val {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .spec-val strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       Gallery Grid (Asymmetric Editorial Rhythm)
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 32px 24px;
+      }
+      .col-7 { grid-column: span 7; }
+      .col-5 { grid-column: span 5; }
+    }
+
+    .asset-figure {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .asset-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background-color: var(--surface);
+      border: 1px solid var(--signal-border);
+      transition: border-color 200ms var(--ease-out);
+    }
+
+    .asset-media::before,
+    .asset-media::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .asset-media::before {
+      top: 10px;
+      left: 10px;
+      border-top: 1.5px solid var(--signal);
+      border-left: 1.5px solid var(--signal);
+    }
+
+    .asset-media::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 1.5px solid var(--signal);
+      border-right: 1.5px solid var(--signal);
+    }
+
+    .asset-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .asset-media:hover {
+        border-color: var(--signal-border-strong);
+      }
+      .asset-media:hover img {
+        transform: scale(1.02);
+      }
+    }
+
+    .asset-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-top: 4px;
+    }
+
+    .asset-title {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .asset-exif {
+      font-size: 0.75rem;
+      color: var(--signal);
+      flex-shrink: 0;
+    }
+
+    .asset-desc {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+
+    .asset-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .text-action {
+      background: transparent;
+      border: none;
+      padding: 4px 0;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--signal);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 160ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    .text-action:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .text-action:hover {
+        color: var(--signal-bright);
+      }
+    }
+
+    /* ==========================================================================
+       Reel 9:16 + Storyboard Section
+       ========================================================================== */
+    .reel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .reel-grid {
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 56px;
+      }
+    }
+
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 320px;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: var(--radius-panel);
+      overflow: hidden;
+      background-color: var(--surface);
+      border: 1px solid var(--signal-border);
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .phone-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 13, 16, 0.56) 0%,
+        rgba(11, 13, 16, 0.08) 38%,
+        rgba(11, 13, 16, 0.52) 100%
+      );
+      pointer-events: none;
+    }
+
+    .phone-caption {
+      position: absolute;
+      top: 14%;
+      left: 20px;
+      right: 20px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .phone-caption p {
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .phone-caption p.is-updating {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .safe-zones {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 180ms var(--ease-out);
+      z-index: 5;
+    }
+
+    .phone-frame.show-safe .safe-zones {
+      opacity: 1;
+    }
+
+    .safe-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22%;
+      border-bottom: 1px dashed var(--accent);
+      background-color: rgba(24, 200, 240, 0.12);
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 12px;
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+
+    .safe-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 20%;
+      border-top: 1px dashed var(--accent);
+      background-color: rgba(11, 13, 16, 0.6);
+      padding: 8px 12px;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    .storyboard-list {
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+
+    .beat-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 16px 12px;
+      display: grid;
+      grid-template-columns: 124px 144px minmax(0, 1fr);
+      gap: 16px;
+      align-items: baseline;
+      color: var(--ink);
+      transition: background-color 160ms var(--ease-out);
+    }
+
+    @media (max-width: 680px) {
+      .beat-row {
+        grid-template-columns: 118px minmax(0, 1fr);
+      }
+      .beat-desc {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .beat-row.active {
+      background-color: var(--surface);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .beat-row:hover {
+        background-color: var(--surface);
+      }
+    }
+
+    .beat-time {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .beat-row.active .beat-time {
+      color: var(--accent);
+    }
+
+    .beat-title {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .beat-row.active .beat-title {
+      color: var(--signal);
+    }
+
+    .beat-desc {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .prompt-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: 20px;
+    }
+
+    .prompt-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .prompt-head span {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .prompt-body {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       DAM + Commercial Copy
+       ========================================================================== */
+    .dam-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .dam-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 48px;
+      }
+    }
+
+    .dam-tree {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      font-size: 0.8125rem;
+      line-height: 1.75;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+
+    .dam-tree .c-muted {
+      color: var(--ink-muted);
+    }
+
+    .dam-tree .c-accent {
+      color: var(--accent);
+    }
+
+    .dam-tree .c-signal {
+      color: var(--signal);
+    }
+
+    .commercial-block {
+      border-top: 1px solid var(--signal-border);
+      padding-top: 24px;
+    }
+
+    .commercial-block h3 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .commercial-block p {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+      margin-bottom: 20px;
+    }
+
+    .commercial-list {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+
+    .commercial-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .commercial-list strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       Footer + Profile Links
+       ========================================================================== */
+    footer {
+      padding: 56px 0 64px;
+      background-color: var(--bg-room);
+      border-top: 1px solid var(--signal-border);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .footer-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .footer-sub {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      max-width: 44ch;
+    }
+
+    .footer-profiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .profile-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--signal-border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition:
+        background-color 160ms var(--ease-out),
+        border-color 160ms var(--ease-out),
+        transform 140ms var(--ease-out);
+    }
+
+    .profile-link:active {
+      transform: scale(0.97);
+    }
+
+    .profile-link svg {
+      width: 18px;
+      height: 18px;
+      color: var(--signal);
+      transition: color 160ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .profile-link:hover {
+        background-color: var(--signal-soft);
+        border-color: var(--signal);
+      }
+      .profile-link:hover svg {
+        color: var(--signal-bright);
+      }
+    }
+
+    /* ==========================================================================
+       Toast (Interruptible transition, never scale(0))
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      background-color: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: var(--radius-control);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--ok);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Luis Miguel Reyes Méndez</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Comparador</a>
+        <a href="#fidelidad">Fidelidad</a>
+        <a href="#entregables">Entregables</a>
+        <a href="#reel">Reel y video</a>
+        <a href="#biblioteca">Biblioteca DAM</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="social-pill"
+          href="https://www.linkedin.com/in/luis-miguel-reyes-mendez-6696021b8/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Perfil de LinkedIn de Luis Miguel Reyes Méndez"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a
+          class="social-pill"
+          href="https://www.upwork.com/freelancers/~01f9560f5321021fe7?mp_source=share"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Perfil de Upwork de Luis Miguel Reyes Méndez"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.56 5.91c-2.08 0-3.68 1.33-4.38 3.55-.94-1.44-1.65-3.12-2.06-4.55H9.95v6.4c0 1.41-.64 2.38-1.91 2.38-1.26 0-1.91-.97-1.91-2.38V4.91H3.96v6.4c0 2.75 1.72 4.53 4.08 4.53 2.36 0 4.08-1.78 4.08-4.53v-1.08c.42.87.95 1.75 1.56 2.52l-1.32 6.22h2.21l.95-4.46c.85.55 1.88.88 3.04.88 2.52 0 4.44-1.97 4.44-4.74 0-2.77-1.92-4.74-4.44-4.74zm0 7.36c-1.04 0-1.96-.44-2.61-1.15l.2-.92c.36-1.67 1.18-3.17 2.41-3.17 1.32 0 2.27 1.07 2.27 2.62 0 1.55-.95 2.62-2.27 2.62z"/>
+          </svg>
+          <span>Upwork</span>
+        </a>
+
+        <a
+          class="social-pill"
+          href="https://contra.com/luis_miguel_reyes_mende_zdi5gnh9?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=luis_miguel_reyes_mende_zdi5gnh9"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Perfil de Contra de Luis Miguel Reyes Méndez"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2c.68 5.24 4.76 9.32 10 10-5.24.68-9.32 4.76-10 10-.68-5.24-4.76-9.32-10-10 5.24-.68 9.32-4.76 10-10z"/>
+          </svg>
+          <span>Contra</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Interactive Comparator -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>De foto casera a campaña de <span class="signal-rotator" id="heroRotator" aria-live="polite"><span class="rotator-phrase is-active">mobiliario con IA</span><span class="rotator-phrase">estudio profesional</span><span class="rotator-phrase">showroom de lujo</span><span class="rotator-phrase">interiorismo real</span></span></h1>
+          <p class="hero-lead">
+            Caso de estudio de contenido digital para mobiliario en Guadalajara. A partir de una fotografía tomada con celular, se produjeron cinco piezas editoriales y comerciales conservando intactos la silueta, los cojines y el tapizado original.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#entregables" class="pd-btn pd-btn-primary">Explorar entregables</a>
+            <a href="#contacto" class="pd-btn pd-btn-secondary">Perfiles y contacto</a>
+          </div>
+
+          <div class="hero-meta-grid">
+            <div>
+              <span class="meta-label">Pieza base</span>
+              <span class="meta-value">Sofá modular 2P + otomana</span>
+            </div>
+            <div>
+              <span class="meta-label">Tapizado respetado</span>
+              <span class="meta-value">Chenille mate tono avena</span>
+            </div>
+            <div>
+              <span class="meta-label">Flujo de producción</span>
+              <span class="meta-value">RAW + Nano Banana</span>
+            </div>
+            <div>
+              <span class="meta-label">Alcance entregado</span>
+              <span class="meta-value">5 renders, Reel 15s y DAM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="comparator-panel">
+          <div class="comparator-bar">
+            <div class="comp-tabs" role="tablist" aria-label="Seleccionar escena generada">
+              <button type="button" class="comp-tab active" role="tab" aria-selected="true" data-scene="studio">Estudio</button>
+              <button type="button" class="comp-tab" role="tab" aria-selected="false" data-scene="dia">Residencia día</button>
+              <button type="button" class="comp-tab" role="tab" aria-selected="false" data-scene="noche">Hospitality noche</button>
+              <button type="button" class="comp-tab" role="tab" aria-selected="false" data-scene="macro">Macro acabados</button>
+            </div>
+            <span class="comp-readout mono" id="splitReadout">50% / 50%</span>
+          </div>
+
+          <div class="comparator-stage" id="comparatorStage" tabindex="0" role="slider" aria-label="Comparador antes y después" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+            <span class="reticle reticle-tl" aria-hidden="true"></span>
+            <span class="reticle reticle-tr" aria-hidden="true"></span>
+            <span class="reticle reticle-bl" aria-hidden="true"></span>
+            <span class="reticle reticle-br" aria-hidden="true"></span>
+
+            <div class="comp-layer">
+              <img src="assets/01_RAW/SOFA_NUBE_00_RAW_CASERA.png" alt="Fotografía original tomada con celular" />
+            </div>
+
+            <div class="comp-after-wrap" id="compAfterWrap">
+              <div class="comp-layer">
+                <img id="compAfterImg" src="assets/02_ECOMMERCE/SOFA_NUBE_01_STUDIO_4x3.jpg" alt="Packshot de estudio generado con IA preservando el sofá original" />
+              </div>
+            </div>
+
+            <span class="comp-badge left">Original celular</span>
+            <span class="comp-badge right" id="compRightBadge">Estudio e-commerce</span>
+
+            <div class="comp-divider" id="compDivider" aria-hidden="true"></div>
+            <div class="comp-handle" id="compHandle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18-6-6 6-6"/>
+                <path d="m15 6 6 6-6 6"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="comp-footer">
+            <span>Arrastra o usa flechas para comparar</span>
+            <span class="mono" id="compFilename">SOFA_NUBE_01_STUDIO_4x3.jpg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fidelity Control -->
+    <section class="section section-room" id="fidelidad">
+      <div class="container">
+        <div class="section-header">
+          <h2>Control de fidelidad sobre el producto real</h2>
+          <p>
+            Antes de generar ambientaciones se documentan cinco invariables físicas de la pieza original. Cada generación recibe la fotografía fuente como referencia directa para evitar deformaciones en brazos, costuras o color.
+          </p>
+        </div>
+
+        <div class="anatomy-grid">
+          <figure class="raw-card">
+            <img src="assets/01_RAW/SOFA_NUBE_00_RAW_CASERA.png" alt="Fotografía fuente sin editar del sofá modular en sala doméstica" />
+            <figcaption class="raw-caption mono">
+              <span>assets/01_RAW/SOFA_NUBE_00_RAW_CASERA.png</span>
+              <span class="raw-caption-accent">Referencia base</span>
+            </figcaption>
+          </figure>
+
+          <ul class="spec-table">
+            <li class="spec-row">
+              <span class="spec-key">Configuración</span>
+              <span class="spec-val"><strong>Dos plazas + otomana derecha.</strong> Módulo independiente alineado al frente creando silueta tipo chaise sin alterar volumen.</span>
+            </li>
+            <li class="spec-row">
+              <span class="spec-key">Estructura</span>
+              <span class="spec-val"><strong>Brazos rectos de perfil limpio.</strong> Aristas suavizadas y base tapizada con patas oscuras remetidas casi al ras del piso.</span>
+            </li>
+            <li class="spec-row">
+              <span class="spec-key">Cojinería</span>
+              <span class="spec-val"><strong>Asientos profundos tipo nube.</strong> Dos respaldos anchos mullidos y costura perimetral relajada con pliegues orgánicos.</span>
+            </li>
+            <li class="spec-row">
+              <span class="spec-key">Tapizado</span>
+              <span class="spec-val"><strong>Chenille mate tono avena.</strong> Subtono greige cálido que absorbe la luz sin brillos sintéticos ni derivas grises.</span>
+            </li>
+            <li class="spec-row">
+              <span class="spec-key">Criterio QA</span>
+              <span class="spec-val"><strong>Anclaje físico real.</strong> Sombras de contacto coherentes bajo la base y consistencia cromática entre estudio, día y noche.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Deliverables Gallery -->
+    <section class="section" id="entregables">
+      <div class="container">
+        <div class="section-header">
+          <h2>Sistema visual para catálogo, editorial y pauta</h2>
+          <p>
+            Cuatro tomas horizontales para tienda en línea, lookbook residencial, proyectos de hospitalidad y acercamiento textil, complementadas con una quinta pieza vertical dedicada a Reels.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="asset-figure col-7">
+            <div class="asset-media">
+              <img src="assets/03_AMBIENTACIONES/SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg" alt="Ambientación editorial en residencia contemporánea de día" />
+            </div>
+            <div class="asset-head">
+              <span class="asset-title">Ambientación residencial con luz de tarde</span>
+              <span class="asset-exif mono">35mm · 4:3 · Día</span>
+            </div>
+            <p class="asset-desc">Arquitectura contemporánea en Guadalajara con muros de cal arena, piso travertino mate, tapete de lana y luz diagonal a través de cortinas de lino.</p>
+            <div class="asset-actions">
+              <button type="button" class="text-action" data-copy="dia">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copiar prompt</span>
+              </button>
+            </div>
+          </figure>
+
+          <figure class="asset-figure col-5">
+            <div class="asset-media">
+              <img src="assets/02_ECOMMERCE/SOFA_NUBE_01_STUDIO_4x3.jpg" alt="Packshot comercial en estudio con fondo neutro" />
+            </div>
+            <div class="asset-head">
+              <span class="asset-title">Packshot de estudio e-commerce</span>
+              <span class="asset-exif mono">50mm · 4:3 · Catálogo</span>
+            </div>
+            <p class="asset-desc">Aislamiento sobre ciclorama alabastro y piso caliza con sombra suave de contacto para ficha de producto sin ruido visual.</p>
+            <div class="asset-actions">
+              <button type="button" class="text-action" data-copy="studio">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copiar prompt</span>
+              </button>
+            </div>
+          </figure>
+
+          <figure class="asset-figure col-5">
+            <div class="asset-media">
+              <img src="assets/03_AMBIENTACIONES/SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg" alt="Fotografía macro de textura chenille y costuras del sofá" />
+            </div>
+            <div class="asset-head">
+              <span class="asset-title">Macro de textura y costuras</span>
+              <span class="asset-exif mono">85mm f/2.8 · 4:3 · Detalle</span>
+            </div>
+            <p class="asset-desc">Luz rasante sobre la unión del cojín de asiento y el brazo recto para comunicar tacto, densidad de tela y confección.</p>
+            <div class="asset-actions">
+              <button type="button" class="text-action" data-copy="macro">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copiar prompt</span>
+              </button>
+            </div>
+          </figure>
+
+          <figure class="asset-figure col-7">
+            <div class="asset-media">
+              <img src="assets/03_AMBIENTACIONES/SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg" alt="Ambientación nocturna en penthouse con lambrín de nogal" />
+            </div>
+            <div class="asset-head">
+              <span class="asset-title">Atmósfera nocturna para penthouse y hospitalidad</span>
+              <span class="asset-exif mono">40mm · 4:3 · 2700K</span>
+            </div>
+            <p class="asset-desc">Lambrín acanalado en nogal americano, caliza oscura y lámpara de alabastro cálida que modela el volumen del tapizado claro.</p>
+            <div class="asset-actions">
+              <button type="button" class="text-action" data-copy="noche">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copiar prompt</span>
+              </button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reel 9:16 + Storyboard -->
+    <section class="section section-room" id="reel">
+      <div class="container">
+        <div class="section-header">
+          <h2>Guion de Reel vertical y dirección de video IA</h2>
+          <p>
+            Composición vertical con tercio superior despejado para titulares de campaña, acompañada de una estructura de quince segundos y prompt de animación listo para Google Flow (Veo), Kling o Runway.
+          </p>
+        </div>
+
+        <div class="reel-grid">
+          <div class="phone-wrap">
+            <div class="phone-frame" id="phoneFrame">
+              <img src="assets/04_SOCIAL_ADS/SOFA_NUBE_05_REEL_HERO_9x16.jpg" alt="Pieza vertical 9:16 para Reel y anuncios en Meta" />
+              <div class="phone-scrim" aria-hidden="true"></div>
+              <div class="phone-caption">
+                <p id="reelOverlayText">¿Una foto de celular puede vender como showroom?</p>
+              </div>
+              <div class="safe-zones">
+                <div class="safe-top mono">Zona segura superior · 22%</div>
+                <div class="safe-bottom mono">Interfaz IG / TikTok · 20%</div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="pd-btn pd-btn-ghost" id="toggleSafeZones">Mostrar zonas seguras</button>
+              <button type="button" class="pd-btn pd-btn-ghost" data-copy="reel">Copiar prompt 9:16</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="storyboard-list" role="list">
+              <button type="button" class="beat-row active" data-overlay="¿Una foto de celular puede vender como showroom?">
+                <span class="beat-time mono">0:00 – 0:02.5</span>
+                <span class="beat-title">Gancho inicial</span>
+                <span class="beat-desc">Fotografía original casera con acercamiento lento y corte seco al compás con clic de obturador.</span>
+              </button>
+              <button type="button" class="beat-row" data-overlay="Mismo diseño. Mismos acabados.">
+                <span class="beat-time mono">0:02.5 – 0:05.5</span>
+                <span class="beat-title">Limpieza estudio</span>
+                <span class="beat-desc">Barrido horizontal al packshot demostrando que la estructura y el tapizado permanecen intactos.</span>
+              </button>
+              <button type="button" class="beat-row" data-overlay="Luz arquitectónica">
+                <span class="beat-time mono">0:05.5 – 0:09.5</span>
+                <span class="beat-title">Clip IA día</span>
+                <span class="beat-desc">Dolly-in cinematográfico sobre el encuadre 9:16 con sombras suaves desplazándose sobre el muro.</span>
+              </button>
+              <button type="button" class="beat-row" data-overlay="Cada textura, intacta">
+                <span class="beat-time mono">0:09.5 – 0:12.5</span>
+                <span class="beat-title">Macro y noche</span>
+                <span class="beat-desc">Deslizamiento lateral sobre costuras y chenille mate, disolviendo a iluminación nocturna 2700K.</span>
+              </button>
+              <button type="button" class="beat-row" data-overlay="Confort que transforma el espacio">
+                <span class="beat-time mono">0:12.5 – 0:15.0</span>
+                <span class="beat-title">Cierre y CTA</span>
+                <span class="beat-desc">Plano abierto sereno con llamado directo para solicitar catálogo de telas y medidas por mensaje.</span>
+              </button>
+            </div>
+
+            <div class="prompt-panel">
+              <div class="prompt-head">
+                <span>Prompt Image-to-Video (Google Flow / Veo / Kling)</span>
+                <button type="button" class="pd-btn pd-btn-ghost" id="copyVideoPrompt">Copiar prompt de video</button>
+              </div>
+              <p class="prompt-body mono" id="videoPromptText">Slow, ultra-smooth cinematic dolly-in camera movement toward the two-seater oatmeal cloud sofa and matching ottoman. Keep the sofa completely static, rigid, and 100% faithful in shape and fabric. Gentle warm late-afternoon sunlight filters through off-camera sheer linen curtains on the left, causing soft dappled botanical light and shadow patterns to drift slowly across the pale limewash plaster wall behind the sofa. Subtle natural air movement, serene architectural atmosphere, 24fps filmic motion, no morphing, no distortion, no camera shake.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAM & Commercial Strategy -->
+    <section class="section" id="biblioteca">
+      <div class="container">
+        <div class="section-header">
+          <h2>Biblioteca de activos (DAM) y pauta pagada</h2>
+          <p>
+            El proyecto se entrega organizado bajo nomenclatura única para separar originales, renders por canal y documentación reproducible de prompts y copys comerciales.
+          </p>
+        </div>
+
+        <div class="dam-grid">
+          <pre class="dam-tree mono">portafolio-luis-miguel-mobiliario/
+├── index.html                        <span class="c-muted"># Portafolio interactivo</span>
+├── README.md                         <span class="c-muted"># Guía de operación</span>
+└── assets/
+    ├── <span class="c-accent">01_RAW/</span>                       <span class="c-muted"># Original sin modificar</span>
+    │   └── SOFA_NUBE_00_RAW_CASERA.png
+    ├── <span class="c-accent">02_ECOMMERCE/</span>                 <span class="c-muted"># Packshots de catálogo</span>
+    │   └── SOFA_NUBE_01_STUDIO_4x3.jpg
+    ├── <span class="c-accent">03_AMBIENTACIONES/</span>            <span class="c-muted"># Día, noche y macro</span>
+    │   ├── SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg
+    │   ├── SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg
+    │   └── SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg
+    ├── <span class="c-accent">04_SOCIAL_ADS/</span>                <span class="c-muted"># Verticales 9:16</span>
+    │   └── SOFA_NUBE_05_REEL_HERO_9x16.jpg
+    └── <span class="c-accent">05_PROMPTS_Y_GUIONES/</span>         <span class="c-muted"># Reproducibilidad</span>
+        ├── 01_PROMPTS_NANO_BANANA.md
+        ├── 02_STORYBOARD_REEL_15S.md
+        └── 03_PAUTA_Y_COPY_ECOMMERCE.md</pre>
+
+          <div class="commercial-block">
+            <h3>Copy base para e-commerce y Meta Ads</h3>
+            <p>
+              Hay muebles que ocupan una habitación y otros que cambian cómo se siente habitarla. El Sofá Modular Nube equilibra líneas arquitectónicas limpias con cojinería profunda y otomana independiente en tapizado chenille mate tono avena.
+            </p>
+            <ul class="commercial-list">
+              <li><strong>Carrusel de consideración:</strong> Residencia día, macro de textura, atmósfera nocturna y packshot final con llamado a showroom o WhatsApp.</li>
+              <li><strong>Segmentación ZMG:</strong> Guadalajara y Zapopan (Providencia, Andares, Puerta de Hierro, Chapalita) con afinidad en interiorismo y arquitectura.</li>
+              <li><strong>Nomenclatura estándar:</strong> <span class="mono">[CATEGORIA]_[MODELO]_[N]_[ESCENA]_[RATIO].png</span></li>
+            </ul>
+            <button type="button" class="pd-btn pd-btn-primary" id="copyAdCopy">Copiar copy de anuncio</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <p class="footer-title">Luis Miguel Reyes Méndez</p>
+        </div>
+        <p class="footer-sub">Especialista en contenido digital e inteligencia artificial · Guadalajara, Jalisco · Disponible para prueba práctica</p>
+      </div>
+
+      <div class="footer-profiles">
+        <a
+          class="profile-link"
+          href="https://www.linkedin.com/in/luis-miguel-reyes-mendez-6696021b8/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a
+          class="profile-link"
+          href="https://www.upwork.com/freelancers/~01f9560f5321021fe7?mp_source=share"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.56 5.91c-2.08 0-3.68 1.33-4.38 3.55-.94-1.44-1.65-3.12-2.06-4.55H9.95v6.4c0 1.41-.64 2.38-1.91 2.38-1.26 0-1.91-.97-1.91-2.38V4.91H3.96v6.4c0 2.75 1.72 4.53 4.08 4.53 2.36 0 4.08-1.78 4.08-4.53v-1.08c.42.87.95 1.75 1.56 2.52l-1.32 6.22h2.21l.95-4.46c.85.55 1.88.88 3.04.88 2.52 0 4.44-1.97 4.44-4.74 0-2.77-1.92-4.74-4.44-4.74zm0 7.36c-1.04 0-1.96-.44-2.61-1.15l.2-.92c.36-1.67 1.18-3.17 2.41-3.17 1.32 0 2.27 1.07 2.27 2.62 0 1.55-.95 2.62-2.27 2.62z"/>
+          </svg>
+          <span>Upwork</span>
+        </a>
+
+        <a
+          class="profile-link"
+          href="https://contra.com/luis_miguel_reyes_mende_zdi5gnh9?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=luis_miguel_reyes_mende_zdi5gnh9"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2c.68 5.24 4.76 9.32 10 10-5.24.68-9.32 4.76-10 10-.68-5.24-4.76-9.32-10-10 5.24-.68 9.32-4.76 10-10z"/>
+          </svg>
+          <span>Contra</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText">Copiado</span>
+  </div>
+
+  <script>
+    const SCENES = {
+      studio: {
+        badge: 'Estudio e-commerce',
+        file: 'SOFA_NUBE_01_STUDIO_4x3.jpg',
+        src: 'assets/02_ECOMMERCE/SOFA_NUBE_01_STUDIO_4x3.jpg',
+        prompt: `Commercial luxury furniture e-commerce studio packshot of the EXACT two-seater cloud sofa and matching right-side oversized ottoman from the reference image. Preserve 100% of the sofa's exact proportions, boxy straight track armrests, two plush rectangular back cushions, two deep overstuffed seat cushions with natural relaxed fabric creases and soft seam edges, the matching detached rectangular ottoman positioned in front of the right seat, and the exact warm light oatmeal-greige brushed chenille matte upholstery fabric with hidden dark recessed feet. Place the exact furniture set on a seamless warm pale limestone studio floor against a clean, soft matte alabaster-white cyclorama background. Studio lighting: large overhead softbox with gentle directional side fill from the left creating soft, realistic contact shadows underneath the base and subtle highlights revealing the velvety matte fabric texture. Shot on medium format Hasselblad camera, 50mm lens, eye-level three-quarter angle matching the reference furniture orientation, ultra-sharp commercial catalog photography, zero props, zero text, photorealistic.`
+      },
+      dia: {
+        badge: 'Residencia día',
+        file: 'SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg',
+        src: 'assets/03_AMBIENTACIONES/SOFA_NUBE_02_RESIDENCIA_DIA_4x3.jpg',
+        prompt: `Architectural Digest style interior photography showcasing the EXACT two-seater cloud sofa and matching right-side oversized ottoman from the reference image. Strictly preserve 100% of the furniture's original geometry, straight track armrests, two plump back cushions, two ultra-plush down-filled seat cushions with natural soft creases, matching oversized right-side ottoman, and exact warm light oatmeal-greige brushed chenille fabric finish — do not alter the sofa design, leg height, or cushion count. Set inside a serene, sun-drenched contemporary Mexican luxury residence (Guadalajara architectural style): textured warm sand limewash plaster walls, honed pale travertine stone flooring, a textured hand-loomed natural wool area rug beneath the sofa, a low sculptural travertine and smoked-oak side table on the left holding a handmade stoneware vase with an organic dried branch, and tall recessed floor-to-ceiling sheer linen curtains on the left edge filtering warm late-afternoon golden sunlight that casts diagonal architectural light patterns across the wall and floor. Shot on medium format camera, 35mm architectural lens, natural filmic color grading, crisp material fidelity, realistic shadows, photorealistic, no people, no text.`
+      },
+      noche: {
+        badge: 'Hospitality noche',
+        file: 'SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg',
+        src: 'assets/03_AMBIENTACIONES/SOFA_NUBE_03_HOSPITALITY_NOCHE_4x3.jpg',
+        prompt: `Luxury evening architectural interior photography featuring the EXACT two-seater cloud sofa and matching right-side oversized ottoman from the reference image. Strictly preserve 100% of the sofa's exact proportions, straight track armrests, two plush back cushions, two deep cloud-like seat cushions with natural creases, right-side ottoman, and warm light oatmeal-greige matte chenille upholstery. Place the furniture inside an intimate contemporary penthouse living room at dusk: dark fluted American walnut wood wall paneling behind the sofa, honed charcoal limestone flooring with a large natural bouclé wool rug, a minimalist alabaster and brushed-bronze floor lamp to the left casting a warm 2700K golden pool of light across the plush upholstery texture, and a low smoked-glass and travertine coffee table edge in the foreground with a ceramic art book. Subtle floor-to-ceiling window glow in the far background with soft evening bokeh. Shot on medium format camera, 40mm lens, refined cinematic contrast, authentic shadow falloff under the ottoman and sofa base, photorealistic, no text, no people.`
+      },
+      macro: {
+        badge: 'Macro acabados',
+        file: 'SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg',
+        src: 'assets/03_AMBIENTACIONES/SOFA_NUBE_04_MACRO_ACABADOS_4x3.jpg',
+        prompt: `Editorial macro detail photograph of the EXACT sofa upholstery from the reference image, focusing tightly on the corner junction where the overstuffed cloud seat cushion meets the straight upholstered track armrest and the relaxed stitched seam edge. Preserve the exact warm light oatmeal-greige brushed chenille / soft matte velvety linen texture, organic pillowy down-fill folds, and fine tone-on-tone tailoring seam. Directional raking late-afternoon sunlight grazes across the fabric surface from the left, revealing microscopic woven fibers, tactile softness, and subtle warm shadow depth in the natural fabric creases. Shallow depth of field softly blurring the warm limewash wall in the distant background. Shot on 85mm macro lens, f/2.8, luxury interior catalog photography, ultra-realistic textile fidelity, no text, no watermark.`
+      },
+      reel: {
+        badge: 'Reel 9:16',
+        file: 'SOFA_NUBE_05_REEL_HERO_9x16.jpg',
+        src: 'assets/04_SOCIAL_ADS/SOFA_NUBE_05_REEL_HERO_9x16.jpg',
+        prompt: `Vertical 9:16 architectural interior photography designed for a luxury furniture campaign and Instagram Reel cover, featuring the EXACT two-seater cloud sofa and matching right-side oversized ottoman from the reference image anchored in the lower two-thirds of the frame. Strictly preserve 100% of the sofa silhouette, track armrests, two back cushions, two deep plush seat cushions with natural relaxed folds, matching right-side ottoman, and warm light oatmeal-greige brushed chenille fabric. Leave generous, clean, calm architectural negative space in the upper third of the frame: a tall warm pale limewash plaster wall bathed in soft diagonal afternoon sunbeams and delicate dappled botanical foliage shadows (ideal safe area for editorial typography). Beneath the sofa sits a finely woven oatmeal wool rug over honed travertine floor, with a minimal smoked-oak side table on the far left. Shot on 35mm architectural lens, serene natural color palette, ultra-clean composition, photorealistic, no text, no logos.`
+      }
+    };
+
+    // Toast feedback (interruptible)
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer;
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    async function copyToClipboard(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label);
+      }
+    }
+
+    // Pointer-captured clip-path comparator
+    const stage = document.getElementById('comparatorStage');
+    const afterWrap = document.getElementById('compAfterWrap');
+    const afterImg = document.getElementById('compAfterImg');
+    const divider = document.getElementById('compDivider');
+    const handle = document.getElementById('compHandle');
+    const readout = document.getElementById('splitReadout');
+    const rightBadge = document.getElementById('compRightBadge');
+    const compFilename = document.getElementById('compFilename');
+
+    let splitPct = 50;
+    let isDragging = false;
+
+    function updateSplit(pct) {
+      splitPct = Math.max(5, Math.min(95, pct));
+      afterWrap.style.clipPath = `inset(0 0 0 ${splitPct}%)`;
+      divider.style.left = `${splitPct}%`;
+      handle.style.left = `${splitPct}%`;
+      const leftInt = Math.round(splitPct);
+      readout.textContent = `${leftInt}% / ${100 - leftInt}%`;
+      stage.setAttribute('aria-valuenow', String(leftInt));
+    }
+
+    function pctFromClientX(clientX) {
+      const rect = stage.getBoundingClientRect();
+      return ((clientX - rect.left) / rect.width) * 100;
+    }
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (isDragging) return;
+      isDragging = true;
+      stage.classList.add('is-dragging');
+      stage.setPointerCapture(e.pointerId);
+      updateSplit(pctFromClientX(e.clientX));
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      updateSplit(pctFromClientX(e.clientX));
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      stage.classList.remove('is-dragging');
+      if (stage.hasPointerCapture(e.pointerId)) {
+        stage.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); updateSplit(splitPct - 4); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); updateSplit(splitPct + 4); }
+    });
+
+    // Scene switcher with subtle blur crossfade (Kowalski transition technique)
+    document.querySelectorAll('.comp-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.scene;
+        const scene = SCENES[key];
+        document.querySelectorAll('.comp-tab').forEach((t) => {
+          const isCurrent = t === tab;
+          t.classList.toggle('active', isCurrent);
+          t.setAttribute('aria-selected', String(isCurrent));
+        });
+        afterImg.classList.add('is-switching');
+        rightBadge.textContent = scene.badge;
+        compFilename.textContent = scene.file;
+        setTimeout(() => {
+          afterImg.src = scene.src;
+          afterImg.onload = () => afterImg.classList.remove('is-switching');
+          setTimeout(() => afterImg.classList.remove('is-switching'), 160);
+        }, 90);
+      });
+    });
+
+    // Copy prompts
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.copy;
+        copyToClipboard(SCENES[key].prompt, `Prompt "${SCENES[key].badge}" copiado`);
+      });
+    });
+
+    document.getElementById('copyVideoPrompt').addEventListener('click', () => {
+      copyToClipboard(document.getElementById('videoPromptText').textContent.trim(), 'Prompt de video copiado');
+    });
+
+    document.getElementById('copyAdCopy').addEventListener('click', () => {
+      const adCopy = `Hay muebles que ocupan una habitación y otros que cambian cómo se siente habitarla.\nEl Sofá Modular Nube equilibra líneas arquitectónicas limpias con cojinería profunda y otomana independiente en tapizado chenille mate tono avena.\nAgenda tu visita a showroom o solicita catálogo de acabados por WhatsApp.`;
+      copyToClipboard(adCopy, 'Copy de anuncio copiado');
+    });
+
+    // Reel storyboard interactive beat switcher
+    const reelOverlayText = document.getElementById('reelOverlayText');
+    document.querySelectorAll('.beat-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        document.querySelectorAll('.beat-row').forEach((r) => r.classList.remove('active'));
+        row.classList.add('active');
+        reelOverlayText.classList.add('is-updating');
+        setTimeout(() => {
+          reelOverlayText.textContent = row.dataset.overlay;
+          reelOverlayText.classList.remove('is-updating');
+        }, 110);
+      });
+    });
+
+    // Safe zones toggle
+    const phoneFrame = document.getElementById('phoneFrame');
+    const toggleSafeBtn = document.getElementById('toggleSafeZones');
+    toggleSafeBtn.addEventListener('click', () => {
+      const active = phoneFrame.classList.toggle('show-safe');
+      toggleSafeBtn.classList.toggle('active', active);
+      toggleSafeBtn.textContent = active ? 'Ocultar zonas seguras' : 'Mostrar zonas seguras';
+    });
+
+    // Hero rotating phrase (every 3s, zero CLS, respects reduced-motion and tab visibility)
+    (function initHeroRotator() {
+      const phrases = Array.from(document.querySelectorAll('#heroRotator .rotator-phrase'));
+      if (phrases.length < 2) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let current = 0;
+      let timer = null;
+
+      function advance() {
+        const prev = phrases[current];
+        current = (current + 1) % phrases.length;
+        const next = phrases[current];
+
+        prev.classList.remove('is-active');
+        prev.classList.add('is-exiting');
+        next.classList.remove('is-exiting');
+
+        setTimeout(() => {
+          prev.classList.remove('is-exiting');
+          void next.offsetWidth;
+          next.classList.add('is-active');
+        }, 190);
+      }
+
+      function start() {
+        if (!timer) timer = setInterval(advance, 3000);
+      }
+
+      function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop(); else start();
+      });
+
+      start();
+    })();
+
+    updateSplit(50);
+  </script>
+</body>
+</html>
